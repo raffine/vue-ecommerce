@@ -50,14 +50,14 @@
               <a-button
                 key="3"
                 style="margin-left: 10px"
-                @click="sortAscendingAction"
+                @click="setSort('price', 'desc')"
               >
                 Low to High
               </a-button>
               <a-button
                 key="2"
                 style="margin-left: 10px"
-                @click="sortDescendingAction"
+                @click="setSort('price', 'asc')"
               >
                 High to Low
               </a-button>
@@ -99,6 +99,19 @@
             </a-card>
           </a-col>
         </a-row>
+
+        <a-row type="flex" justify="center" style="margin-top: 40px">
+          <a-pagination
+            :current="page"
+            :total="total"
+            :page-size="pageSize"
+            :hide-on-single-page="true"
+            :show-total="
+              (total, range) => `${range[0]}-${range[1]} of ${total} products`
+            "
+            @change="onPageChange"
+          />
+        </a-row>
       </div>
     </div>
     <div v-show="!items">
@@ -121,23 +134,10 @@ import { mapState, mapMutations } from "vuex";
 
 export default {
   created: async function () {
-    // console.log('sssssssssssssssssssssss');
-    if (this.$route.name === "Home") {
-      await this.getAllProducts();
-
-      // return;
-    }
-
-    if (this.searchTerm) {
-      const { data } = await axios(
-        `https://dummyjson.com/products/search?q=${this.searchTerm}`
-      );
-      this.setItems(data.products);
-    }
+    await this.fetchProducts();
   },
   data() {
     return {
-      // items: null,
       categories: [
         "all",
         "smartphones",
@@ -149,36 +149,62 @@ export default {
         "automotive",
         "motorcycle",
       ],
+      page: 1,
+      pageSize: 12,
+      total: 0,
+      category: "all",
+      sortBy: null,
+      order: null,
     };
   },
   computed: {
     ...mapState(["items"]),
   },
   methods: {
-    ...mapMutations([
-      "setItems",
-      "sortAscendingAction",
-      "sortDescendingAction",
-    ]),
-    // setItemInStore(data) {},
-    async getAllProducts() {
-      const { data } = await axios(`https://dummyjson.com/products`);
-      // this.items = data;
+    ...mapMutations(["setItems"]),
+    buildQuery() {
+      const params = new URLSearchParams({
+        limit: this.pageSize,
+        skip: (this.page - 1) * this.pageSize,
+      });
+      if (this.sortBy) {
+        params.append("sortBy", this.sortBy);
+        params.append("order", this.order);
+      }
+      return params.toString();
+    },
+    productsUrl() {
+      if (this.searchTerm) {
+        return `${this.apiURL}/products/search?q=${encodeURIComponent(
+          this.searchTerm
+        )}&`;
+      }
+      if (this.category && this.category !== "all") {
+        return `${this.apiURL}/products/category/${this.category}?`;
+      }
+      return `${this.apiURL}/products?`;
+    },
+    async fetchProducts() {
+      const { data } = await axios(this.productsUrl() + this.buildQuery());
       this.setItems(data.products);
+      this.total = data.total;
     },
     async getProductByCategory(cat) {
-      if (cat === "all") {
-        await this.getAllProducts();
-        return;
-      }
-      let d = await fetch(`https://dummyjson.com/products/category/${cat}`);
-      let da = await d.json();
-      // this.items = da;
-      this.setItems(da.products);
-
-      // this.$router.push('/');
+      this.category = cat;
+      this.page = 1;
+      await this.fetchProducts();
     },
-
+    setSort(sortBy, order) {
+      this.sortBy = sortBy;
+      this.order = order;
+      this.page = 1;
+      this.fetchProducts();
+    },
+    onPageChange(page) {
+      this.page = page;
+      this.fetchProducts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
     openThisProduct(item) {
       this.$router.push({ name: "productDetails", params: { id: item.id } });
     },

@@ -26,3 +26,9 @@ pnpm-debug.log*
 stackdump
 sh.exe.stackdump
 *.stackdump
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
