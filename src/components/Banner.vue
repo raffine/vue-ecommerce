@@ -1,16 +1,16 @@
 <template>
   <div class="banner">
     <a-carousel autoplay arrows>
-      <div
-        slot="prevArrow"
-        class="custom-slick-arrow"
-        style="left: 10px; z-index: 10"
-      >
-        <a-icon type="left-circle" />
-      </div>
-      <div slot="nextArrow" class="custom-slick-arrow" style="right: 10px">
-        <a-icon type="right-circle" />
-      </div>
+      <template #prevArrow>
+        <div class="custom-slick-arrow" style="left: 10px; z-index: 10">
+          <left-circle-outlined />
+        </div>
+      </template>
+      <template #nextArrow>
+        <div class="custom-slick-arrow" style="right: 10px">
+          <right-circle-outlined />
+        </div>
+      </template>
       <div class="carousel-wrapper">
         <img
           src="https://themepure.net/template/vue/vue/img/bg/bg.jpg"
@@ -46,24 +46,30 @@
 </template>
 
 <script>
+import { LeftCircleOutlined, RightCircleOutlined } from "@ant-design/icons-vue";
+
 export default {
   name: "Banner",
+  components: {
+    LeftCircleOutlined,
+    RightCircleOutlined,
+  },
 };
 </script>
 
 <style scoped>
-.ant-carousel >>> .slick-slide {
+.ant-carousel :deep(.slick-slide) {
   text-align: center;
   height: 500px;
   overflow: hidden;
 }
-.ant-carousel >>> .slick-slide h3 {
+.ant-carousel :deep(.slick-slide h3) {
   color: #000;
 }
-.ant-carousel >>> .slick-dots li button {
+.ant-carousel :deep(.slick-dots li button) {
   background: #000;
 }
-.ant-carousel >>> .slick-dots li.slick-active button {
+.ant-carousel :deep(.slick-dots li.slick-active button) {
   background: #1890ff !important;
 }
 .carousel-wrapper {
@@ -75,7 +81,7 @@ export default {
   left: 120px;
 }
 
-.ant-carousel >>> .custom-slick-arrow {
+.ant-carousel :deep(.custom-slick-arrow) {
   width: 25px;
   height: 25px;
   font-size: 25px;
@@ -83,16 +89,16 @@ export default {
   /* background-color: rgba(31, 45, 61, 0.11); */
   opacity: 0.3;
 }
-.ant-carousel >>> .custom-slick-arrow:before {
+.ant-carousel :deep(.custom-slick-arrow:before) {
   display: none;
 }
-.ant-carousel >>> .custom-slick-arrow:hover {
+.ant-carousel :deep(.custom-slick-arrow:hover) {
   color: rgb(2, 2, 2);
   opacity: 0.7;
 }
 
 @media (max-width: 1000px) {
-  .ant-carousel >>> .slick-slide {
+  .ant-carousel :deep(.slick-slide) {
     text-align: center;
     height: 350px;
     overflow: hidden;
@@ -107,7 +113,7 @@ export default {
   }
 }
 @media (max-width: 700px) {
-  .ant-carousel >>> .slick-slide {
+  .ant-carousel :deep(.slick-slide) {
     text-align: center;
     height: 250px;
     overflow: hidden;
@@ -127,7 +133,7 @@ export default {
   }
 }
 @media (max-width: 450px) {
-  .ant-carousel >>> .slick-slide {
+  .ant-carousel :deep(.slick-slide) {
     text-align: center;
     height: 250px;
     overflow: hidden;
@@ -142,7 +148,7 @@ export default {
   }
 }
 @media (max-width: 360px) {
-  .ant-carousel >>> .slick-slide {
+  .ant-carousel :deep(.slick-slide) {
     text-align: center;
     height: 150px;
     overflow: hidden;
