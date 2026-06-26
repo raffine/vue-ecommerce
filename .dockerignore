@@ -1,0 +1,35 @@
+node_modules
+dist
+.git
+.gitignore
+.firebase
+.firebaserc
+firebase.json
+
+# Testy / wyniki
+test-results
+playwright-report
+blob-report
+e2e
+tests
+tests-examples
+playwright.config.ts
+
+# Logi i środowisko
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env.local
+.env.*.local
+
+# Edytory / OS
+.idea
+.vscode
+.DS_Store
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
