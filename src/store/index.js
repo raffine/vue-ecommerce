@@ -1,9 +1,6 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 
-Vue.use(Vuex);
-
-export default new Vuex.Store({
+export default createStore({
   state: {
     cart: [],
     items: [],
@@ -57,8 +54,6 @@ export default new Vuex.Store({
       state.cart = [...state.cart.filter((v) => v.id !== id)];
     },
     clearCart(state) {
-      console.log('inside clearing cart');
-
       state.cart = [];
     },
   },

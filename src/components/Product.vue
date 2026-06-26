@@ -75,19 +75,21 @@
             :xs="{ span: 24 }"
           >
             <a-card @click="openThisProduct(item)" hoverable>
-              <img slot="cover" alt="example" :src="item.thumbnail" />
+              <template #cover>
+                <img alt="example" :src="item.thumbnail" />
+              </template>
               <a-card-meta>
-                <span slot="title">
+                <template #title>
                   <a-tooltip>
-                    <template slot="title">
+                    <template #title>
                       {{ item.title }}
                     </template>
                     <span>{{ item.title.substring(0, 65) + "..." }}</span>
                   </a-tooltip>
-                </span>
-                <template slot="description">
+                </template>
+                <template #description>
                   <a-tooltip>
-                    <template slot="title">
+                    <template #title>
                       {{ item.description }}
                     </template>
                     <span>{{ item.description.substring(0, 65) + "..." }}</span>
@@ -115,14 +117,12 @@
       </div>
     </div>
     <div v-show="!items">
-      <template>
-        <a-row v-for="n in 4" :key="n" :gutter="[16, 32]">
-          <a-col :span="6"> <a-skeleton /> </a-col>
-          <a-col :span="6"> <a-skeleton /> </a-col>
-          <a-col :span="6"> <a-skeleton /> </a-col>
-          <a-col :span="6"> <a-skeleton /> </a-col>
-        </a-row>
-      </template>
+      <a-row v-for="n in 4" :key="n" :gutter="[16, 32]">
+        <a-col :span="6"> <a-skeleton /> </a-col>
+        <a-col :span="6"> <a-skeleton /> </a-col>
+        <a-col :span="6"> <a-skeleton /> </a-col>
+        <a-col :span="6"> <a-skeleton /> </a-col>
+      </a-row>
     </div>
   </div>
 </template>

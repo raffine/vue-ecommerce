@@ -17,7 +17,7 @@
     <a-button v-show="value > 0" type="primary" @click="addToCart()">
       Add to cart
     </a-button>
-    <a-button v-show="value > 0" type="danger" @click="removeFromCart()">
+    <a-button v-show="value > 0" danger @click="removeFromCart()">
       Remove From cart
     </a-button>
   </div>

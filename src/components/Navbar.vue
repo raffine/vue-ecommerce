@@ -8,14 +8,13 @@
       enter-button
       style="width: 250px"
       @search="onSearch"
-      v-model="searchTerm"
+      v-model:value="searchTerm"
     />
     <router-link to="/cart">
       <a-badge :count="allProductLength">
         <a href="#" class="head-example" />
-        <a-icon
-          type="shopping-cart"
-          :style="{ fontSize: '20px', marginTop: '3px' }"
+        <shopping-cart-outlined
+          :style="{ fontSize: '20px', marginTop: '3px', color: '#fff' }"
         />
       </a-badge>
     </router-link>
@@ -24,8 +23,10 @@
 
 <script>
 import { mapGetters } from 'vuex';
+import { ShoppingCartOutlined } from '@ant-design/icons-vue';
 export default {
   name: 'Navbar',
+  components: { ShoppingCartOutlined },
   data() {
     return {
       searchTerm: '',

@@ -12,42 +12,39 @@
           item-layout="horizontal"
           :data-source="cart"
         >
-          <a-list-item
-            style="min-height: 150px"
-            slot="renderItem"
-            slot-scope="item"
-          >
-            <a-button
-              slot="actions"
-              @click="increaseNumber(item.id)"
-              type="primary"
-              shape="circle"
-            >
-              +
-            </a-button>
-            <a-button
-              slot="actions"
-              @click="decreaseCount(item.id)"
-              type="primary"
-              shape="circle"
-            >
-              -
-            </a-button>
-            <a-button
-              slot="actions"
-              @click="deleteProduct(item.id)"
-              type="danger"
-              shape="circle"
-            >
-              <a-icon type="delete" />
-            </a-button>
+          <template #renderItem="{ item }">
+            <a-list-item style="min-height: 150px">
+              <template #actions>
+                <a-button
+                  @click="increaseNumber(item.id)"
+                  type="primary"
+                  shape="circle"
+                >
+                  +
+                </a-button>
+                <a-button
+                  @click="decreaseCount(item.id)"
+                  type="primary"
+                  shape="circle"
+                >
+                  -
+                </a-button>
+                <a-button @click="deleteProduct(item.id)" danger shape="circle">
+                  <delete-outlined />
+                </a-button>
+              </template>
 
-            <a-list-item-meta :description="item.description">
-              <h3 slot="title">{{ item.title }}</h3>
-              <img slot="avatar" width="100px" alt="logo" :src="item.thumbnail" />
-            </a-list-item-meta>
-            <div class="list-count">{{ item.value }}</div>
-          </a-list-item>
+              <a-list-item-meta :description="item.description">
+                <template #title>
+                  <h3>{{ item.title }}</h3>
+                </template>
+                <template #avatar>
+                  <img width="100px" alt="logo" :src="item.thumbnail" />
+                </template>
+              </a-list-item-meta>
+              <div class="list-count">{{ item.value }}</div>
+            </a-list-item>
+          </template>
         </a-list>
       </a-col>
       <a-col
@@ -72,9 +69,7 @@
             :columns="columns"
             :data-source="getBillBreakDown"
             :scroll="{ y: 440, x: 200 }"
-          >
-            <a slot="name" slot-scope="text">{{ text }}</a>
-          </a-table>
+          />
         </a-affix>
       </a-col>
     </a-row>
@@ -83,12 +78,14 @@
 </template>
 
 <script>
+import { mapState, mapMutations, mapGetters } from 'vuex';
+import { DeleteOutlined } from '@ant-design/icons-vue';
+
 const columns = [
   {
     title: 'Title',
     dataIndex: 'title',
     key: 'title',
-    scopedSlots: { customRender: 'title' },
     width: 80,
   },
   {
@@ -113,11 +110,10 @@ const columns = [
   },
 ];
 
-import { mapState, mapMutations, mapGetters } from 'vuex';
 export default {
+  components: { DeleteOutlined },
   data() {
     return {
-      // data,
       columns,
     };
   },
@@ -126,19 +122,12 @@ export default {
     ...mapGetters(['getTotalBill', 'getBillBreakDown']),
   },
   methods: {
-    gotoCheckoutPage() {
-      this.$router.push(`checkout`);
-    },
-    titleCount(item) {
-      return `${item.title} count ${item.value}`;
-    },
     ...mapMutations(['increaseCount', 'decreaseCount', 'removeProduct']),
+    gotoCheckoutPage() {
+      this.$router.push('/checkout');
+    },
     increaseNumber(id) {
       this.increaseCount(id);
-      console.log('cart: ', this.cart);
-    },
-    decreaseNumber(id) {
-      this.decreaseCount(id);
     },
     deleteProduct(id) {
       this.removeProduct(id);

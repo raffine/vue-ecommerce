@@ -1,17 +1,15 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import Antd from "ant-design-vue";
 
 import App from "./App.vue";
 import router from "./router";
 import store from "./store";
-import "ant-design-vue/dist/antd.css";
+import "ant-design-vue/dist/reset.css";
 
-Vue.config.productionTip = false;
+const app = createApp(App);
 
-Vue.use(Antd);
+app.use(router);
+app.use(store);
+app.use(Antd);
 
-new Vue({
-  router,
-  store,
-  render: (h) => h(App),
-}).$mount("#app");
+app.mount("#app");
